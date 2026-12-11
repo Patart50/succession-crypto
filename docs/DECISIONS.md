@@ -46,3 +46,6 @@ Précise D-005. Sources admises : Légifrance et BOFiP, plus les pages officiell
 
 ## D-015 — Politique de sécurité du contenu (17 nov. 2026, J6, à valider en revue de PR)
 Une balise `Content-Security-Policy` est ajoutée au build : `default-src 'self'`, `script-src 'self'`, `style-src 'self'`, `img-src 'self' data: blob:`, `font-src 'self'`, `connect-src 'self'`, `worker-src 'self'`, `object-src 'none'`, `base-uri 'none'`, `form-action 'none'`. Elle transforme « aucun envoi » (D-003) en garantie appliquée par le navigateur : même une dépendance compromise ne pourrait pas exfiltrer une saisie vers un autre site. GitHub Pages ne permet pas d'en-têtes HTTP, d'où la balise `meta` (sans `frame-ancestors`, ignoré dans une balise). Absente en développement, où Vite injecte du code en ligne. Vérifié : application intacte, `fetch` externe bloqué.
+
+## D-016 ✅ commun-crypto v1.3.1 : QR code Bitcoin = adresse seule
+Constaté par Arnaud le 11 déc. 2026 : le QR code de don Bitcoin (`bitcoin:bc1q…`) est lu par son wallet, puis refusé. Corrigé dans commun-crypto v1.3.1 (commun D-012) ; succession passe de `v1.2.0` à `v1.3.1` et son test attend désormais l'adresse seule. La 1.3 n'ajoute que le module `currency`, inutilisé ici. Aucun appel réseau ajouté : la CSP `connect-src 'self'` (D-015) est inchangée.
