@@ -1,7 +1,7 @@
 {
   "name": "succession-crypto",
   "private": true,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -23,6 +23,6 @@
     "vitest": "^5.0.3"
   },
   "dependencies": {
-    "commun-crypto": "git+https://github.com/Patart50/commun-crypto.git#v1.2.0"
+    "commun-crypto": "git+https://github.com/Patart50/commun-crypto.git#v1.3.1"
   }
 }

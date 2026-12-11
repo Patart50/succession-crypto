@@ -1,5 +1,9 @@
 # Notes de version
 
+## 1.0.1 — QR code Bitcoin
+
+- Correctif : le QR code de don Bitcoin contient l'adresse seule au lieu de l'URI `bitcoin:…`, que des wallets lisaient puis refusaient. Paquet commun-crypto passé de `v1.2.0` à `v1.3.1` (commun D-012).
+
 ## 1.0.0 — Première version stable (J6)
 
 - Accueil : parcours en quatre étapes (inventaire, sauvegarde, checklist, lettre).

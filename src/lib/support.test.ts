@@ -15,7 +15,8 @@ describe('auteur et soutien', () => {
     const btc = DONATION_ADDRESSES.find((a) => a.id === 'btc')!;
     expect(btc.address).toBe('bc1qd5j0yrrxp6wrk5ds0xne97hdrz5fvxjl8q22p4');
     expect(isValidBech32(btc.address)).toBe(true);
-    expect(btc.qr).toBe(`bitcoin:${btc.address}`);
+    // Adresse seule : un URI « bitcoin:… » est lu puis refusé par des wallets (commun D-012, succession D-016).
+    expect(btc.qr).toBe(btc.address);
   });
 
   it('adresse EVM attendue, format valide', () => {
